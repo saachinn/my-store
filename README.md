@@ -62,3 +62,4 @@ Payments are in **test mode** (no money moves) and emails are only printed in th
 - Resend's free plan allows 100 emails a day. Each order uses 2, so about 50 orders a day.
 - Stock is reduced when payment succeeds. If two people buy the last item at once, the admin page flags it so you can refund one.
 - Refunds are made from the Razorpay dashboard; then set the order to "cancelled" in /admin (stock is not added back automatically).
+# my-store
