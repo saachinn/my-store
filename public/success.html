@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Order placed</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <header>
+    <a class="brand" href="/" data-store>Store</a>
+    <a class="cart-link" href="/cart">Cart <span id="cart-count">0</span></a>
+  </header>
+  <main>
+    <h1>Thank you!</h1>
+    <p>Your payment went through. Your order number is <b id="order-id"></b>.</p>
+    <p>Please keep this number. We will be in touch about delivery.</p>
+    <p><a class="button" href="/">Continue shopping</a></p>
+  </main>
+  <footer>
+    <a href="/policies#contact">Contact</a>
+    <a href="/policies#shipping">Shipping</a>
+    <a href="/policies#refunds">Refunds</a>
+    <a href="/policies#privacy">Privacy</a>
+    <a href="/policies#terms">Terms</a>
+  </footer>
+  <div id="toast" role="status"></div>
+  <script type="module" src="/js/success.js"></script>
+</body>
+</html>

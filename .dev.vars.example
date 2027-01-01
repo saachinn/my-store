@@ -1,0 +1,13 @@
+# Copy this file to ".dev.vars" for testing on your own computer.
+# Never share .dev.vars or upload it anywhere: it holds your secrets.
+
+ADMIN_PASSWORD=change-this-to-a-long-password
+
+# "true" = pretend payments, no Razorpay account needed. Local testing only.
+DEMO_MODE=true
+
+# Fill these in later (see README)
+RAZORPAY_KEY_ID=
+RAZORPAY_KEY_SECRET=
+RAZORPAY_WEBHOOK_SECRET=
+RESEND_API_KEY=

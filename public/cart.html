@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Your cart</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <header>
+    <a class="brand" href="/" data-store>Store</a>
+    <a class="cart-link" href="/cart">Cart <span id="cart-count">0</span></a>
+  </header>
+  <main>
+    <h1>Your cart</h1>
+    <div class="two">
+      <section>
+        <div id="lines"></div>
+        <div id="totals"></div>
+      </section>
+      <form id="checkout" class="card" hidden>
+        <h2>Delivery details</h2>
+        <label>Full name <input name="name" autocomplete="name" required></label>
+        <label>Email <input name="email" type="email" autocomplete="email" required></label>
+        <label>Phone <input name="phone" type="tel" autocomplete="tel" required></label>
+        <label>Address <textarea name="address" autocomplete="street-address" required></textarea></label>
+        <label>City <input name="city" autocomplete="address-level2" required></label>
+        <label>PIN code <input name="pincode" inputmode="numeric" pattern="[0-9]{6}" autocomplete="postal-code" required></label>
+        <p id="error" class="error"></p>
+        <button id="pay">Pay now</button>
+      </form>
+    </div>
+  </main>
+  <footer>
+    <a href="/policies#contact">Contact</a>
+    <a href="/policies#shipping">Shipping</a>
+    <a href="/policies#refunds">Refunds</a>
+    <a href="/policies#privacy">Privacy</a>
+    <a href="/policies#terms">Terms</a>
+  </footer>
+  <div id="toast" role="status"></div>
+  <script type="module" src="/js/cart.js"></script>
+</body>
+</html>

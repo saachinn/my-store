@@ -1,0 +1,21 @@
+{
+  "name": "my-store",
+  "main": "src/index.js",
+  "compatibility_date": "2026-09-01",
+  "assets": { "directory": "./public" },
+
+  // The database. The id is filled in during deployment.
+  "d1_databases": [
+    { "binding": "DB", "database_name": "store-db", "database_id": "00000000-0000-0000-0000-000000000000" }
+  ],
+
+  // YOUR STORE SETTINGS - edit these. Money is in rupees.
+  "vars": {
+    "STORE_NAME": "My Store",
+    "SHIPPING_FEE": "60",
+    "FREE_SHIPPING_ABOVE": "999",
+    "OWNER_EMAIL": "you@example.com",
+    "FROM_EMAIL": "orders@yourdomain.com",
+    "SUPPORT_PHONE": "+91 00000 00000"
+  }
+}
