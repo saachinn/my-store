@@ -4,6 +4,7 @@
   "type": "module",
   "scripts": {
     "setup": "wrangler d1 execute store-db --local --file=schema.sql",
+    "upgrade": "wrangler d1 execute store-db --local --file=upgrade.sql",
     "dev": "wrangler dev",
     "setup:live": "wrangler d1 execute store-db --remote --file=schema.sql",
     "deploy": "wrangler deploy"

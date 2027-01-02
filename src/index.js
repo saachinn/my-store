@@ -19,7 +19,8 @@ async function route(request, env, ctx) {
 
   if (is('GET', '/api/products')) {
     const { results } = await env.DB.prepare(
-      `SELECT id, name, description, price, stock, updated_at, image IS NOT NULL AS has_image
+      `SELECT id, name, description, price, mrp, category, sizes, featured, stock, updated_at,
+              image IS NOT NULL AS has_image
        FROM products WHERE active = 1 ORDER BY id DESC`).all();
     return json(results);
   }

@@ -7,7 +7,11 @@ CREATE TABLE IF NOT EXISTS products (
   active      INTEGER NOT NULL DEFAULT 1,  -- 0 = hidden from the shop
   image       BLOB,
   image_type  TEXT,
-  updated_at  INTEGER NOT NULL DEFAULT (unixepoch())
+  updated_at  INTEGER NOT NULL DEFAULT (unixepoch()),
+  mrp         INTEGER NOT NULL DEFAULT 0,   -- original price in paise, for "SAVE %"
+  category    TEXT    NOT NULL DEFAULT '',  -- women, men, accessories
+  sizes       TEXT    NOT NULL DEFAULT '',  -- like S,M,L,XL
+  featured    INTEGER NOT NULL DEFAULT 0    -- 1 = Best Seller
 );
 
 CREATE TABLE IF NOT EXISTS orders (

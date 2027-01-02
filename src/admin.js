@@ -37,7 +37,7 @@ export async function admin(request, env, path) {
 
   if (path === '/api/admin/products' && method === 'GET') {
     const { results } = await env.DB.prepare(
-      `SELECT id, name, description, price, stock, active, updated_at, image IS NOT NULL AS has_image
+      `SELECT id, name, description, price, mrp, category, sizes, featured, stock, active, updated_at, image IS NOT NULL AS has_image
        FROM products ORDER BY id DESC`).all();
     return json(results);
   }
@@ -51,16 +51,22 @@ export async function admin(request, env, path) {
     if (!name) throw new UserError('Give the product a name.');
     if (!(price >= 100)) throw new UserError('Price must be at least ₹1.');
     if (!Number.isInteger(stock) || stock < 0) throw new UserError('Stock must be 0 or more.');
-    const values = [name, description, price, stock, p.active ? 1 : 0];
+    const mrp = Math.round(Number(p.mrp || 0) * 100);
+    if (!(mrp >= 0)) throw new UserError('Check the original price.');
+    const category = ['women', 'men', 'accessories'].includes(p.category) ? p.category : '';
+    const sizes = String(p.sizes ?? '').toUpperCase().split(',').map((s) => s.trim())
+      .filter((s) => /^[A-Z0-9]{1,6}$/.test(s)).slice(0, 12).join(',');
+    const values = [name, description, price, stock, p.active ? 1 : 0, mrp, category, sizes, p.featured ? 1 : 0];
 
     let id = Number(p.id) || null;
     if (id) {
       await env.DB.prepare(
-        `UPDATE products SET name=?, description=?, price=?, stock=?, active=?, updated_at=unixepoch()
+        `UPDATE products SET name=?, description=?, price=?, stock=?, active=?, mrp=?, category=?, sizes=?, featured=?, updated_at=unixepoch()
          WHERE id=?`).bind(...values, id).run();
     } else {
       const row = await env.DB.prepare(
-        'INSERT INTO products (name, description, price, stock, active) VALUES (?,?,?,?,?) RETURNING id')
+        `INSERT INTO products (name, description, price, stock, active, mrp, category, sizes, featured)
+         VALUES (?,?,?,?,?,?,?,?,?) RETURNING id`)
         .bind(...values).first();
       id = row.id;
     }

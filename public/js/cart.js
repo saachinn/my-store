@@ -6,9 +6,14 @@ const products = await api('/api/products');
 
 function render() {
   // Drop anything that was removed from the shop or sold out.
-  const cart = getCart()
-    .map((l) => ({ ...l, qty: Math.min(l.qty, products.find((p) => p.id === l.id)?.stock || 0, 50) }))
-    .filter((l) => l.qty > 0);
+  const used = {}; // all sizes of a product share its stock
+  const cart = getCart().map((l) => {
+    const p = products.find((x) => x.id === l.id);
+    const sizeOk = p && (p.sizes ? p.sizes.split(',').includes(l.size) : !l.size);
+    const qty = sizeOk ? Math.min(l.qty, p.stock - (used[l.id] || 0), 50) : 0;
+    used[l.id] = (used[l.id] || 0) + Math.max(qty, 0);
+    return { ...l, qty };
+  }).filter((l) => l.qty > 0);
   saveCart(cart);
   form.hidden = !cart.length;
 
@@ -19,15 +24,15 @@ function render() {
   }
 
   let subtotal = 0;
-  $('#lines').innerHTML = cart.map((l) => {
+  $('#lines').innerHTML = cart.map((l, index) => {
     const p = products.find((x) => x.id === l.id);
     subtotal += p.price * l.qty;
     return `<div class="line">
       ${imageTag(p)}
-      <div class="grow"><b>${esc(p.name)}</b><br><span class="muted">${rupees(p.price)} each</span></div>
-      <button class="ghost" data-id="${p.id}" data-step="-1" aria-label="One less">−</button>
+      <div class="grow"><b>${esc(p.name)}</b><br><span class="muted">${l.size ? `Size ${esc(l.size)} · ` : ''}${rupees(p.price)} each</span></div>
+      <button class="ghost" data-index="${index}" data-step="-1" aria-label="One less">−</button>
       <span>${l.qty}</span>
-      <button class="ghost" data-id="${p.id}" data-step="1" aria-label="One more">+</button>
+      <button class="ghost" data-index="${index}" data-step="1" aria-label="One more">+</button>
     </div>`;
   }).join('');
 
@@ -40,10 +45,10 @@ function render() {
 }
 
 $('#lines').addEventListener('click', (event) => {
-  const { id, step } = event.target.dataset;
-  if (!id) return;
+  const { index, step } = event.target.dataset;
+  if (!index) return;
   const cart = getCart();
-  const line = cart.find((l) => l.id === Number(id));
+  const line = cart[Number(index)];
   line.qty += Number(step);
   saveCart(cart);
   render();

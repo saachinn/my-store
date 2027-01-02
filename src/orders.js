@@ -21,23 +21,26 @@ function readCustomer(input = {}) {
 // Prices ALWAYS come from the database, never from the visitor's browser.
 async function priceCart(env, cart) {
   if (!Array.isArray(cart) || !cart.length || cart.length > 30) throw new UserError('Your cart is empty.');
-  const wanted = new Map();
-  for (const line of cart) {
-    const id = Number(line?.id), qty = Number(line?.qty);
+  const lines = cart.map((line) => {
+    const id = Number(line?.id), qty = Number(line?.qty), size = String(line?.size ?? '');
     if (!Number.isInteger(id) || !Number.isInteger(qty) || qty < 1 || qty > 50)
       throw new UserError('Please check the quantities in your cart.');
-    wanted.set(id, (wanted.get(id) || 0) + qty);
-  }
-  const ids = [...wanted.keys()];
+    return { id, qty, size };
+  });
+  const ids = [...new Set(lines.map((l) => l.id))];
   const { results } = await env.DB.prepare(
-    `SELECT id, name, price, stock FROM products
+    `SELECT id, name, price, stock, sizes FROM products
      WHERE active = 1 AND id IN (${ids.map(() => '?').join(',')})`).bind(...ids).all();
   if (results.length !== ids.length)
     throw new UserError('Something in your cart is no longer sold. Please remove it.');
-  return results.map((p) => {
-    const qty = wanted.get(p.id);
-    if (qty > p.stock) throw new UserError(`Only ${p.stock} of "${p.name}" left in stock.`);
-    return { id: p.id, name: p.name, price: p.price, qty };
+  const used = {};
+  return lines.map(({ id, qty, size }) => {
+    const p = results.find((r) => r.id === id);
+    if (p.sizes ? !p.sizes.split(',').includes(size) : size)
+      throw new UserError(`Please choose a size for "${p.name}" again.`);
+    used[id] = (used[id] || 0) + qty;
+    if (used[id] > p.stock) throw new UserError(`Only ${p.stock} of "${p.name}" left in stock.`);
+    return { id, name: size ? `${p.name} (${size})` : p.name, price: p.price, qty };
   });
 }
 

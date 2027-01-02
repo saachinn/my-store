@@ -94,6 +94,10 @@ $('#product-list').addEventListener('click', (e) => {
   form.elements.price.value = p.price / 100;
   form.elements.stock.value = p.stock;
   form.elements.active.checked = !!p.active;
+  form.elements.mrp.value = p.mrp ? p.mrp / 100 : '';
+  form.elements.category.value = p.category;
+  form.elements.sizes.value = p.sizes;
+  form.elements.featured.checked = !!p.featured;
   $('#form-title').textContent = 'Edit product';
   form.scrollIntoView({ behavior: 'smooth' });
 });
@@ -125,6 +129,7 @@ form.addEventListener('submit', async (e) => {
   try {
     await call('products', {
       id: f.id.value, name: f.name.value, description: f.description.value,
+      mrp: f.mrp.value, category: f.category.value, sizes: f.sizes.value, featured: f.featured.checked,
       price: f.price.value, stock: Number(f.stock.value), active: f.active.checked,
       image: f.photo.files[0] ? await shrink(f.photo.files[0]) : null,
     });
